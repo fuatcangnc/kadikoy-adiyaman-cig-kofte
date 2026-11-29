@@ -5,6 +5,7 @@ import MissionVision from '@/components/MissionVision.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
 import TeamSection from '@/components/TeamSection.astro'
 import StatsSection from '@/components/StatsSection.astro'
+import AboutFaq from '@/components/AboutFaq.astro'
 import Layout from '@/layouts/Layout.astro'
 import { href, localePaths, locales, settings, siteText } from '@/lib/i18n'
 
@@ -16,4 +17,4 @@ const s = await settings()
 const icons = [Scale, FileCheck, Compass, ShieldCheck]
 ---
 
-<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><MissionVision locale={locale} /><ValuesSection locale={locale} /><TeamSection locale={locale} /><StatsSection locale={locale} /></main></Layout>
+<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><MissionVision locale={locale} /><ValuesSection locale={locale} /><TeamSection locale={locale} /><StatsSection locale={locale} /><AboutFaq locale={locale} /></main></Layout>

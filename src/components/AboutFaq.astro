@@ -1,0 +1,59 @@
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/ui/accordion'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'FAQ',
+      title: 'Frequently Asked Questions',
+      text: 'What people ask before they come to the counter — short answers, no fine print.',
+      items: [
+        { question: 'Who is behind Biz Kimiz?', answer: 'A small team that has worked the same Kadıköy counter since 2015. The people who knead the çiğ köfte in the morning are the ones serving it the same day.' },
+        { question: 'Do you produce daily or in advance?', answer: 'Daily. One batch is kneaded each morning and sold the same day — nothing is held over to the next morning.' },
+        { question: 'Is everything really made by hand?', answer: 'Yes. Isot, fine bulgur and spice are worked by hand; we do not use machines for the kneading.' },
+        { question: 'Can we visit the counter before ordering?', answer: 'Of course. Drop by the Kadıköy counter, taste the batch of the day and talk to the team before you decide.' },
+      ],
+    }
+  : {
+      badge: 'Sık Sorulan Sorular',
+      title: 'Sık Sorulan Sorular',
+      text: 'Tezgâha gelmeden önce en çok merak edilenler — kısa cevaplar, küçük yazı yok.',
+      items: [
+        { question: 'Biz Kimiz arkasında kim var?', answer: '2015’ten bu yana Kadıköy’deki aynı tezgâhta çalışan küçük bir ekip. Sabah çiğ köfteyi yoğuran eller, aynı gün servis eden eller.' },
+        { question: 'Günlük mü üretiyorsunuz, önceden mi?', answer: 'Günlük. Her sabah tek parti yoğrulur, aynı gün satılır; ertesi sabaha ürün devretmez.' },
+        { question: 'Her şey gerçekten elde mi yapılıyor?', answer: 'Evet. İsot, ince bulgur ve baharat elde karışır; yoğurma işinde makine kullanmıyoruz.' },
+        { question: 'Sipariş vermeden tezgâha gelebilir miyiz?', answer: 'Elbette. Kadıköy’deki tezgâha uğrayın, günün partisini tadın, karar vermeden ekiple konuşun.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="sss">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 max-w-3xl" data-reveal>
+      <Accordion type="single">
+        {copy.items.map((f, index) => (
+          <AccordionItem value={`about-faq-${index}`} open={index === 0}>
+            <AccordionTrigger>{f.question}</AccordionTrigger>
+            <AccordionContent>{f.answer}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  </div>
+</section>
