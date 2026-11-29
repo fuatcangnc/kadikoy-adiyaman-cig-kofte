@@ -1,6 +1,5 @@
 ---
 import SiteImage from './SiteImage.astro'
-import { Popover, PopoverTrigger, PopoverContent } from '@/ui/popover'
 
 interface Props {
   locale: string
@@ -53,35 +52,18 @@ const copy = locale === 'en'
 
     <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3" data-reveal>
       {copy.photos.map((alt) => (
-        <Popover>
-          <PopoverTrigger asChild class="w-full cursor-zoom-in">
-            <SiteImage
-              class="aspect-square w-full object-cover"
-              src="/images/cta.webp"
-              alt={alt}
-              widths={[320, 460, 620]}
-              sizes="(min-width: 768px) 33vw, 50vw"
-              width="620"
-              height="620"
-              quality={70}
-              loading="lazy"
-              decoding="async"
-            />
-          </PopoverTrigger>
-          <PopoverContent class="w-auto p-2">
-            <SiteImage
-              class="h-auto w-[80vw] max-w-2xl object-cover"
-              src="/images/cta.webp"
-              alt={alt}
-              widths={[620, 900, 1200]}
-              sizes="80vw"
-              width="1200"
-              height="1200"
-              quality={80}
-              decoding="async"
-            />
-          </PopoverContent>
-        </Popover>
+        <SiteImage
+          class="aspect-square w-full object-cover"
+          src="/images/cta.webp"
+          alt={alt}
+          widths={[320, 460, 620]}
+          sizes="(min-width: 768px) 33vw, 50vw"
+          width="620"
+          height="620"
+          quality={70}
+          loading="lazy"
+          decoding="async"
+        />
       ))}
     </div>
   </div>
