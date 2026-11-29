@@ -3,6 +3,7 @@ import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
 import { ArrowRight } from '@lucide/astro'
 import InternalHero from '@/components/InternalHero.astro'
 import Layout from '@/layouts/Layout.astro'
+import StorySection from '@/components/StorySection.astro'
 import { href, localePaths, locales, settings, siteText, whatsappHref } from '@/lib/i18n'
 
 export const getStaticPaths = localePaths
@@ -35,5 +36,12 @@ const icons = [Scale, FileCheck, Compass, ShieldCheck]
         </a>
       </div>
     </InternalHero>
+    <StorySection
+      title="Kadıköy'de Bir Tezgâh"
+      paragraphs={[
+        "Kadıköy'ün ara sokaklarında tek bir tezgâhla başladık. İlk gün yalnızca çiğ köfte yoğurduk, yanına turşu ve yeşillik koyduk. Müşteri çoğaldıkça tezgâh büyüdü ama tarif hiç değişmedi.",
+        "Bugün aynı yerde, aynı sabırla yoğuruyoruz. İsotun acısını, bulgurun tane tane dökülüşünü, limonun kokusunu her seferinde yeniden ölçüyoruz; bizi ayakta tutan şey ilk günkü ölçü.",
+      ]}
+    />
   </main>
 </Layout>
