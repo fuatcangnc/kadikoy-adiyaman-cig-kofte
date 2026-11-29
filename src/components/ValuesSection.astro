@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Our Values',
+      title: 'What We Stand For',
+      text: 'Four rules we have kept since the first counter in Kadıköy — they decide how we knead, price and serve every day.',
+      items: [
+        { icon: 'lucide:flame', title: 'Daily & Fresh', text: 'We knead in the morning, sell the same day. Nothing waits overnight in a fridge.' },
+        { icon: 'lucide:hand', title: 'Handmade', text: 'No machines in the mix: isot, bulgur and spice are worked by hand, batch by batch.' },
+        { icon: 'lucide:leaf', title: 'Plain Ingredients', text: 'No additives, no colouring. What goes in is what a home kitchen would use.' },
+        { icon: 'lucide:heart', title: 'Neighbour First', text: 'Same recipe, same price for the regular on the corner and the first-time guest.' },
+      ],
+    }
+  : {
+      badge: 'Değerlerimiz',
+      title: 'Neyi Önemsiyoruz',
+      text: 'Kadıköy’deki ilk tezgâhtan bu yana değişmeyen dört kuralımız; her gün nasıl yoğurduğumuzu, fiyatlandırdığımızı ve servis ettiğimizi bunlar belirliyor.',
+      items: [
+        { icon: 'lucide:flame', title: 'Günlük ve Taze', text: 'Sabah yoğurur, aynı gün satarız. Buzdolabında sabahlayan çiğ köfte olmaz.' },
+        { icon: 'lucide:hand', title: 'Elde Yoğurma', text: 'Makine yok: isot, bulgur ve baharat partiler hâlinde elde karışır.' },
+        { icon: 'lucide:leaf', title: 'Sade Malzeme', text: 'Katkı yok, boya yok. Tencereye giren, ev mutfağına girenle aynı.' },
+        { icon: 'lucide:heart', title: 'Önce Komşu', text: 'Aynı tarif, aynı fiyat: köşedeki müdavim de ilk kez gelen misafir de aynı.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="degerlerimiz">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {copy.items.map((item) => (
+        <li class="flex flex-col gap-4">
+          <span class="grid size-12 shrink-0 place-items-center bg-black text-white">
+            <Icon name={item.icon} size={22} />
+          </span>
+          <h3 class="text-lg font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{item.title}</h3>
+          <p class="text-sm leading-7 text-black/70">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
