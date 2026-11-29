@@ -1,0 +1,36 @@
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/ui/accordion'
+import { siteText } from '@/lib/i18n'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+const t = await siteText(locale)
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="faq">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{t.faq.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{t.faq.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{t.faq.text}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 max-w-3xl" data-reveal>
+      <Accordion type="single">
+        {t.faq.items.slice(0, 3).map((f, index) => (
+          <AccordionItem value={`faq-${index}`} open={index === 0}>
+            <AccordionTrigger>{f.question}</AccordionTrigger>
+            <AccordionContent>{f.answer}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  </div>
+</section>
