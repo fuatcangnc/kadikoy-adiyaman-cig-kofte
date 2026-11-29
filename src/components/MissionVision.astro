@@ -1,0 +1,56 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Mission & Vision',
+      title: 'Why We Do This',
+      text: 'A small counter in Kadıköy, one recipe, and a promise we keep every morning.',
+      items: [
+        { icon: 'lucide:compass', title: 'Our Mission', text: 'To put fresh, handmade çiğ köfte on the neighbourhood table every day — same recipe, same price, no shortcuts.' },
+        { icon: 'lucide:eye', title: 'Our Vision', text: 'To keep the counter small and the standard high, so anyone who walks into Kadıköy leaves knowing how çiğ köfte should taste.' },
+      ],
+    }
+  : {
+      badge: 'Misyon ve Vizyon',
+      title: 'Neden Yapıyoruz',
+      text: 'Kadıköy’de küçük bir tezgâh, tek bir tarif ve her sabah tuttuğumuz bir söz.',
+      items: [
+        { icon: 'lucide:compass', title: 'Misyonumuz', text: 'Her gün taze, elde yoğrulmuş çiğ köfteyi mahallenin sofrasına koymak — aynı tarif, aynı fiyat, kısayol yok.' },
+        { icon: 'lucide:eye', title: 'Vizyonumuz', text: 'Tezgâhı küçük, ölçüyü yüksek tutmak; Kadıköy’e giren herkesin çiğ köftenin nasıl olması gerektiğini bilerek çıkması.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="misyon-vizyon">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-8 sm:grid-cols-2" data-reveal>
+      {copy.items.map((item) => (
+        <li class="flex flex-col gap-4">
+          <span class="grid size-12 shrink-0 place-items-center bg-black text-white">
+            <Icon name={item.icon} size={22} />
+          </span>
+          <h3 class="text-lg font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{item.title}</h3>
+          <p class="text-sm leading-7 text-black/70">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
