@@ -1,0 +1,56 @@
+---
+import SiteImage from './SiteImage.astro'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Our Story',
+      title: 'Who We Are',
+      p1: 'We started in 2015 in Kadıköy behind a single counter. One aim: knead the çiğ köfte early each morning and share it with the neighbourhood the same day.',
+      p2: 'Today we work the same way — same recipe, same patience. Every step, from the isot to the fine bulgur, is done by hand in daily batches and served fresh.',
+      alt: 'Our team kneading çiğ köfte',
+    }
+  : {
+      badge: 'Hikâyemiz',
+      title: 'Biz Kimiz',
+      p1: "2015'te Kadıköy'de tek bir tezgâhın arkasında başladık. Sabah erkenden yoğurduğumuz çiğ köfteyi aynı gün komşularımızla paylaşmaktı tek amacımız.",
+      p2: 'Bugün de aynı tarifle, aynı sabırla hazırlıyoruz. İsottan bulgurun kıvamına kadar her adım elde; günlük üretiyor, taze taze servis ediyoruz.',
+      alt: 'Çiğ köfte yoğuran ekibimiz',
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="biz-kimiz">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.p1}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid items-center gap-8 lg:grid-cols-2" data-reveal>
+      <SiteImage
+        class="aspect-[4/3] w-full object-cover"
+        src="/images/cta.webp"
+        alt={copy.alt}
+        widths={[420, 560, 620]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        width="620"
+        height="465"
+        quality={72}
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="text-sm leading-7 text-black/70">{copy.p2}</p>
+    </div>
+  </div>
+</section>
