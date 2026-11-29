@@ -1,5 +1,8 @@
 {
   "/[...locale]/test": {
     "title": "test"
+  },
+  "/[...locale]/biz-kimiz": {
+    "title": "Biz Kimiz"
   }
 }
