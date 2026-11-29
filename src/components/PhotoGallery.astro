@@ -1,5 +1,6 @@
 ---
 import SiteImage from './SiteImage.astro'
+import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@/ui/popover'
 
 interface Props {
   locale: string
@@ -52,19 +53,43 @@ const copy = locale === 'en'
 
     <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3" data-reveal>
       {copy.photos.map((alt) => (
-        <SiteImage
-          class="aspect-square w-full object-cover"
-          src="/images/cta.webp"
-          alt={alt}
-          widths={[320, 460, 620]}
-          sizes="(min-width: 768px) 33vw, 50vw"
-          width="620"
-          height="620"
-          quality={70}
-          loading="lazy"
-          decoding="async"
-        />
+        <Popover>
+          <PopoverTrigger variant="ghost" class="block h-auto w-full cursor-zoom-in rounded-none p-0">
+            <SiteImage
+              class="aspect-square w-full object-cover"
+              src="/images/cta.webp"
+              alt={alt}
+              widths={[320, 460, 620]}
+              sizes="(min-width: 768px) 33vw, 50vw"
+              width="620"
+              height="620"
+              quality={70}
+              loading="lazy"
+              decoding="async"
+            />
+          </PopoverTrigger>
+          <PopoverContent class="w-screen rounded-none bg-transparent p-0 shadow-none ring-0" data-lightbox>
+            <PopoverClose class="grid h-dvh w-screen cursor-zoom-out place-items-center bg-black/80 p-4" aria-label={alt}>
+              <SiteImage
+                class="h-auto max-h-[90dvh] w-auto max-w-full object-contain"
+                src="/images/cta.webp"
+                alt={alt}
+                widths={[320, 460, 620]}
+                sizes="100vw"
+                width="620"
+                height="620"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+              />
+            </PopoverClose>
+          </PopoverContent>
+        </Popover>
       ))}
     </div>
   </div>
 </section>
+
+<style is:global>
+  [data-slot='popover-positioner']:has(> [data-lightbox]) { position: fixed !important; inset: 0 !important; transform: none !important; display: grid; place-items: center; }
+</style>
