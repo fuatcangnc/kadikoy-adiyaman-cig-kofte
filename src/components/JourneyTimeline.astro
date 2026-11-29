@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Our Journey',
+      title: 'Then and Now',
+      text: 'Four steps from one counter in Kadıköy to the same counter, same recipe, every morning.',
+      items: [
+        { year: '2015', title: 'The Counter Opens', text: 'We opened a single counter in Kadıköy with one recipe, a hand-kneaded batch and no shortcut.' },
+        { year: '2017', title: 'The Daily Batch', text: 'We moved to a single morning batch sold the same day — nothing is held over to the next morning.' },
+        { year: '2020', title: 'The Team Grows', text: 'The people who knead in the morning became the people serving at the counter, without leaving the neighbourhood.' },
+        { year: 'Today', title: 'Same Recipe', text: 'Still hand-kneaded, still daily, still the same price on the same counter in Kadıköy.' },
+      ],
+    }
+  : {
+      badge: 'Yolculuğumuz',
+      title: 'Dünden Bugüne',
+      text: 'Kadıköy’deki tek tezgâhtan bugüne dört adım — aynı tarif, aynı tezgâh, her sabah.',
+      items: [
+        { year: '2015', title: 'Tezgâh Açıldı', text: 'Kadıköy’de tek bir tezgâhla başladık; tek tarif, elde yoğrulmuş tek parti, kısayol yok.' },
+        { year: '2017', title: 'Günlük Parti', text: 'Her sabah tek parti yoğurup aynı gün satmaya geçtik; ertesi sabaha ürün devretmiyoruz.' },
+        { year: '2020', title: 'Ekip Büyüdü', text: 'Sabah yoğuran eller servisi de yapar hâle geldi; mahalleden ayrılmadan ekip genişledi.' },
+        { year: 'Bugün', title: 'Aynı Tarif', text: 'Hâlâ elde yoğruluyor, hâlâ günlük, hâlâ Kadıköy’deki aynı tezgâhta aynı fiyat.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="yolculugumuz">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ol class="mt-10 grid gap-10 border-l-2 border-black/10 pl-8 md:pl-10" data-reveal>
+      {copy.items.map((item) => (
+        <li class="relative">
+          <span class="absolute -left-[6px] top-1 grid size-3 place-items-center bg-primary" aria-hidden="true"></span>
+          <p class="text-xs font-black uppercase italic tracking-[.12em] text-primary">{item.year}</p>
+          <h3 class="mt-2 text-lg font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{item.title}</h3>
+          <p class="mt-2 text-sm leading-7 text-black/70">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
