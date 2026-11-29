@@ -2,6 +2,7 @@
 import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
 import AboutIntro from '@/components/AboutIntro.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
+import StatsSection from '@/components/StatsSection.astro'
 import Layout from '@/layouts/Layout.astro'
 import { href, localePaths, locales, settings, siteText } from '@/lib/i18n'
 
@@ -13,4 +14,4 @@ const s = await settings()
 const icons = [Scale, FileCheck, Compass, ShieldCheck]
 ---
 
-<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><ValuesSection locale={locale} /></main></Layout>
+<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><ValuesSection locale={locale} /><StatsSection locale={locale} /></main></Layout>

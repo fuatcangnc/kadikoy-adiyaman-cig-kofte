@@ -1,0 +1,58 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'In Numbers',
+      title: 'Us in Numbers',
+      text: 'No slogans: since 2015 the numbers have stayed the same — one counter, one daily batch, everything by hand.',
+      stats: [
+        { value: '2015', label: 'Founded', text: 'Our first counter in Kadıköy.' },
+        { value: '1', label: 'Daily Batch', text: 'Kneaded in the morning, sold the same day.' },
+        { value: '4', label: 'Unchanged Rules', text: 'The four values we never trade away.' },
+        { value: '100%', label: 'Handmade', text: 'Isot, bulgur and spice worked by hand.' },
+      ],
+    }
+  : {
+      badge: 'Rakamlarla Biz',
+      title: 'Sayılarla Biz',
+      text: 'Slogan yok: 2015’ten bu yana rakamlar aynı — tek tezgâh, günde tek parti, her adım elde.',
+      stats: [
+        { value: '2015', label: 'Kuruluş', text: 'Kadıköy’deki ilk tezgâhımız.' },
+        { value: '1', label: 'Günlük Parti', text: 'Sabah yoğrulur, aynı gün satılır.' },
+        { value: '4', label: 'Değişmeyen Kural', text: 'Vazgeçmediğimiz dört ilke.' },
+        { value: '100%', label: 'Elde Yoğurma', text: 'İsot, bulgur ve baharat elde karışır.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="rakamlarla-biz">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {copy.stats.map((stat) => (
+        <li class="flex flex-col gap-2 border-t-2 border-black pt-5">
+          <span class="text-5xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{stat.value}</span>
+          <h3 class="text-xs font-black uppercase tracking-[.18em] text-primary">{stat.label}</h3>
+          <p class="text-sm leading-7 text-black/70">{stat.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
