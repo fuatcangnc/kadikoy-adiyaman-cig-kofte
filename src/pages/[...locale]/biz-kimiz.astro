@@ -5,6 +5,7 @@ import InternalHero from '@/components/InternalHero.astro'
 import Layout from '@/layouts/Layout.astro'
 import StatsSection from '@/components/StatsSection.astro'
 import StorySection from '@/components/StorySection.astro'
+import TeamSection from '@/components/TeamSection.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
 import { href, localePaths, locales, settings, siteText, whatsappHref } from '@/lib/i18n'
 
@@ -54,6 +55,8 @@ const icons = [Scale, FileCheck, Compass, ShieldCheck]
         ]}
       />
     </StorySection>
-    <ValuesSection />
+    <ValuesSection>
+      <TeamSection />
+    </ValuesSection>
   </main>
 </Layout>
