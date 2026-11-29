@@ -1,0 +1,52 @@
+---
+import { Clock, Flame, Leaf, SprayCan } from '@lucide/astro'
+
+const values = [
+  {
+    icon: Leaf,
+    title: 'Her Sabah Taze',
+    text: 'Bulgur ve isot her sabah yeniden ölçülür; dünden kalan karışım tezgâha çıkmaz. Taze yoğurduğumuz için tadı günün her saatinde aynı kalır.',
+  },
+  {
+    icon: SprayCan,
+    title: 'Temiz Tezgâh',
+    text: 'Yoğurma tahtası, eldiven ve kaplar her vardiyada yıkanır. Malzemeyi açıkta bırakmayız; hijyen bizim için tarifin ilk maddesi.',
+  },
+  {
+    icon: Flame,
+    title: 'Ölçüsünde Acı',
+    text: 'İsotun acısı her partide tadılır, limon ve nar ekşisi son anda eklenir. Az acı isteyene de, acı sevene de aynı özenle servis ederiz.',
+  },
+  {
+    icon: Clock,
+    title: 'Bekletmeyen Servis',
+    text: 'Sipariş tezgâhta hazırlanır, paket servis yola çıkar çıkmaz yola çıkar. Kadıköy içinde kısa sürede, sıcak ve taze ulaşır.',
+  },
+]
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">Değerlerimiz</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-5xl">Bizi Ayakta Tutan Dört Şey</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">Tezgâhın arkasında değişmeyen dört kuralımız var: taze malzeme, temiz çalışma, ölçüsünde lezzet ve hızlı servis.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {values.map(({ icon: Icon, title, text }) => (
+        <div class="group border-2 border-neutral-950 bg-white p-6 text-neutral-950 transition-colors duration-300 hover:bg-neutral-950 hover:text-white">
+          <span class="grid size-12 place-items-center bg-primary text-white">
+            <Icon size={22} aria-hidden="true" />
+          </span>
+          <h3 class="mt-5 text-lg font-black uppercase leading-tight tracking-[-.02em]">{title}</h3>
+          <p class="mt-2 text-sm leading-7 text-black/70 group-hover:text-white/70">{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
