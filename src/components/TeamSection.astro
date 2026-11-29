@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Our Team',
+      title: 'The Hands Behind the Counter',
+      text: 'Three people, one counter. Every batch of çiğ köfte passes through these hands before it reaches yours.',
+      members: [
+        { icon: 'lucide:user', name: 'Mehmet Yılmaz', role: 'Founder & Kneader', note: 'Opened the first Kadıköy counter in 2015 and still kneads the morning batch himself.' },
+        { icon: 'lucide:user', name: 'Elif Kaya', role: 'Kitchen Lead', note: 'Ten years at the same bench, measuring the isot and bulgur by eye.' },
+        { icon: 'lucide:user', name: 'Burak Demir', role: 'Counter & Delivery', note: 'Knows every regular on the street and packs each order by hand.' },
+      ],
+    }
+  : {
+      badge: 'Ekibimiz',
+      title: 'Tezgâhın Arkasındaki Eller',
+      text: 'Üç kişi, tek tezgâh. Her parti çiğ köfte size ulaşmadan önce bu ellerden geçiyor.',
+      members: [
+        { icon: 'lucide:user', name: 'Mehmet Yılmaz', role: 'Kurucu & Yoğurucu', note: "2015'te Kadıköy'deki ilk tezgâhı açtı; sabah partisini hâlâ kendi yoğuruyor." },
+        { icon: 'lucide:user', name: 'Elif Kaya', role: 'Mutfak Sorumlusu', note: 'On yıldır aynı tezgâhta; isotu ve bulguru göz kararıyla ayarlıyor.' },
+        { icon: 'lucide:user', name: 'Burak Demir', role: 'Tezgâh & Teslimat', note: 'Sokaktaki her müdavimi tanır, her siparişi elde paketler.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="ekibimiz">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {copy.members.map((member) => (
+        <li class="flex flex-col gap-4">
+          <span class="grid size-12 shrink-0 place-items-center bg-black text-white">
+            <Icon name={member.icon} size={22} />
+          </span>
+          <h3 class="text-lg font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{member.name}</h3>
+          <p class="text-xs font-black uppercase tracking-[.12em] text-primary">{member.role}</p>
+          <p class="text-sm leading-7 text-black/70">{member.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
