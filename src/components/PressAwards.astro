@@ -1,0 +1,54 @@
+---
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Awards & Press',
+      title: 'Awards and Press',
+      text: 'Small recognitions from the neighbourhood and the local press — the kind that come from showing up every morning.',
+      items: [
+        { year: '2023', title: 'Kadıköy Local Taste Award', text: 'Chosen by the district’s street food jury for keeping one daily batch instead of scaling up.' },
+        { year: '2022', title: 'Handmade Production Mention', text: 'A local food magazine featured our counter for kneading isot and fine bulgur entirely by hand.' },
+        { year: '2021', title: 'Neighbourhood Favourite', text: 'Readers of a Kadıköy newsletter picked us among the counter stops they visit every week.' },
+      ],
+    }
+  : {
+      badge: 'Ödüller ve Basın',
+      title: 'Ödüller ve Basında Biz',
+      text: 'Mahalleden ve yerel basından gelen küçük karşılıklar — her sabah tezgâhın arkasında olmanın sonucu.',
+      items: [
+        { year: '2023', title: 'Kadıköy Yerel Lezzet Ödülü', text: 'Büyümek yerine günlük tek parti üretimi sürdürdüğümüz için ilçenin sokak lezzetleri jürisi seçti.' },
+        { year: '2022', title: 'Elde Üretim Dosyası', text: 'Yerel bir yemek dergisi, isot ve ince bulguru tamamen elde yoğurduğumuz için tezgâhımıza yer verdi.' },
+        { year: '2021', title: 'Mahallenin Favorisi', text: 'Kadıköy’de yayımlanan bir bültenin okurları bizi her hafta uğradıkları tezgâhlar arasında gösterdi.' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="oduller">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {copy.items.map((item) => (
+        <article class="border border-black/10 p-6">
+          <span class="text-xs font-black uppercase tracking-[.18em] text-primary">{item.year}</span>
+          <h3 class="mt-3 text-base font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-black/70">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
