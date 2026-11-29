@@ -1,0 +1,70 @@
+---
+import SiteImage from './SiteImage.astro'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+// ponytail: one placeholder photo repeated; swap src values when real kitchen shots exist.
+const copy = locale === 'en'
+  ? {
+      badge: 'Gallery',
+      title: 'Frames from the Kitchen',
+      text: 'Shots from behind the counter — the morning knead, the batch of the day, the Kadıköy counter.',
+      photos: [
+        'Fine bulgur measured before the morning knead',
+        'Isot and spices worked in by hand',
+        'The batch of the day resting on the counter',
+        'Çiğ köfte shaped to order',
+        'Fresh plates ready for the neighbourhood',
+        'The Kadıköy counter before opening',
+      ],
+    }
+  : {
+      badge: 'Galeri',
+      title: 'Mutfaktan kareler',
+      text: 'Tezgâhın arkasından kareler — sabah yoğurması, günün partisi, Kadıköy tezgâhı.',
+      photos: [
+        'Sabah yoğurması öncesi ince bulgur',
+        'İsot ve baharatın elde karıştırılması',
+        'Günün partisi tezgâhta dinlenirken',
+        'Siparişe göre şekillenen çiğ köfte',
+        'Komşular için hazırlanan taze tabaklar',
+        'Açılış öncesi Kadıköy tezgâhı',
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="mutfaktan-kareler">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3" data-reveal>
+      {copy.photos.map((alt) => (
+        <SiteImage
+          class="aspect-square w-full object-cover"
+          src="/images/cta.webp"
+          alt={alt}
+          widths={[320, 460, 620]}
+          sizes="(min-width: 768px) 33vw, 50vw"
+          width="620"
+          height="620"
+          quality={70}
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </div>
+  </div>
+</section>
