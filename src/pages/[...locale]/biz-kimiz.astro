@@ -6,6 +6,7 @@ import Layout from '@/layouts/Layout.astro'
 import StatsSection from '@/components/StatsSection.astro'
 import StorySection from '@/components/StorySection.astro'
 import JourneySection from '@/components/JourneySection.astro'
+import TestimonialsSection from '@/components/TestimonialsSection.astro'
 import TeamSection from '@/components/TeamSection.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
 import { href, localePaths, locales, settings, siteText, whatsappHref } from '@/lib/i18n'
@@ -58,7 +59,9 @@ const icons = [Scale, FileCheck, Compass, ShieldCheck]
     </StorySection>
     <ValuesSection>
       <TeamSection>
-        <JourneySection />
+        <JourneySection>
+          <TestimonialsSection />
+        </JourneySection>
       </TeamSection>
     </ValuesSection>
   </main>
