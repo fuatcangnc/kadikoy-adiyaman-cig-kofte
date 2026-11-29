@@ -5,6 +5,8 @@ interface Props { badge?: string; title: string; paragraphs: string[]; image?: s
 const { badge = 'Hikayemiz', title, paragraphs, image = '/images/page-hero.webp' } = Astro.props
 ---
 
+<slot />
+
 <section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]">
   <div class="shell">
     <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16" data-reveal>

@@ -3,6 +3,7 @@ import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
 import { ArrowRight } from '@lucide/astro'
 import InternalHero from '@/components/InternalHero.astro'
 import Layout from '@/layouts/Layout.astro'
+import StatsSection from '@/components/StatsSection.astro'
 import StorySection from '@/components/StorySection.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
 import { href, localePaths, locales, settings, siteText, whatsappHref } from '@/lib/i18n'
@@ -43,7 +44,16 @@ const icons = [Scale, FileCheck, Compass, ShieldCheck]
         "Kadıköy'ün ara sokaklarında tek bir tezgâhla başladık. İlk gün yalnızca çiğ köfte yoğurduk, yanına turşu ve yeşillik koyduk. Müşteri çoğaldıkça tezgâh büyüdü ama tarif hiç değişmedi.",
         "Bugün aynı yerde, aynı sabırla yoğuruyoruz. İsotun acısını, bulgurun tane tane dökülüşünü, limonun kokusunu her seferinde yeniden ölçüyoruz; bizi ayakta tutan şey ilk günkü ölçü.",
       ]}
-    />
+    >
+      <StatsSection
+        items={[
+          { value: '2014', label: 'Tezgâhın kurulduğu yıl' },
+          { value: '600+', label: 'Günlük porsiyon' },
+          { value: '25.000+', label: 'Mutlu müşteri' },
+          { value: '3', label: 'Şube' },
+        ]}
+      />
+    </StorySection>
     <ValuesSection />
   </main>
 </Layout>

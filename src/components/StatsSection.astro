@@ -1,0 +1,18 @@
+---
+interface Props { items: { value: string; label: string }[] }
+
+const { items } = Astro.props
+---
+
+<section class="bg-white pt-20 md:pt-24 [content-visibility:auto] [contain-intrinsic-size:auto_400px]">
+  <div class="shell">
+    <div class="grid grid-cols-2 gap-8 border-y-2 border-slate-950 py-10 md:grid-cols-4" data-reveal>
+      {items.map((item) => (
+        <div class="border-s-4 border-primary ps-4">
+          <p class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-5xl">{item.value}</p>
+          <p class="mt-2 text-xs font-black uppercase tracking-[.12em] text-black/60">{item.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
