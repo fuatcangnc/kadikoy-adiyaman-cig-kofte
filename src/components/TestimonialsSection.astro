@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific copy kept local so shared i18n keys stay untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? {
+      badge: 'Reviews',
+      title: 'What Our Neighbours Say',
+      text: 'The counter in Kadıköy hears the same thing every day — so we wrote a few of them down.',
+      items: [
+        { quote: 'I stop by every Saturday morning. The batch is always fresh, the price is always the same, and they know my order before I say it.', name: 'Elif K.', role: 'Kadıköy regular' },
+        { quote: 'We ordered for a small office lunch and everything arrived on time, wrapped by hand. Nothing tasted like it had waited in a fridge.', name: 'Murat D.', role: 'Office order' },
+        { quote: 'I asked what was in it and got a straight answer, ingredient by ingredient. That honesty is why I keep coming back.', name: 'Selin A.', role: 'First-time guest' },
+      ],
+    }
+  : {
+      badge: 'Müşteri Yorumları',
+      title: 'Komşularımız Ne Diyor',
+      text: 'Kadıköy’deki tezgâhta her gün aynı şeyi duyuyoruz — birkaçını yazıya döktük.',
+      items: [
+        { quote: 'Her cumartesi sabahı uğrarım. Parti hep taze, fiyat hep aynı; siparişimi söylemeden biliyorlar.', name: 'Elif K.', role: 'Kadıköy müdavimi' },
+        { quote: 'Küçük bir ofis yemeği için sipariş verdik, hepsi zamanında ve elde sarılıp geldi. Buzdolabında beklemiş gibi tat veren tek şey yoktu.', name: 'Murat D.', role: 'Ofis siparişi' },
+        { quote: 'İçinde ne olduğunu sordum, malzeme malzeme açık cevap aldım. Bu dürüstlük yüzünden geri geliyorum.', name: 'Selin A.', role: 'İlk kez gelen misafir' },
+      ],
+    }
+---
+
+<section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]" id="musteri-yorumlari">
+  <div class="shell">
+    <div class="grid items-end gap-5 md:grid-cols-[10rem_1fr]" data-reveal>
+      <p class="w-fit -skew-x-12 bg-primary px-7 py-3 text-xs font-black uppercase italic tracking-[.12em] text-white">
+        <span class="block skew-x-12">{copy.badge}</span>
+      </p>
+      <div>
+        <h2 class="text-4xl font-black uppercase leading-none tracking-[-.055em] text-slate-950 md:text-6xl">{copy.title}</h2>
+        <p class="mt-4 text-sm leading-7 text-black/70">{copy.text}</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-6 md:grid-cols-3" data-reveal>
+      {copy.items.map((item) => (
+        <li class="flex flex-col gap-4 border border-black/10 p-6">
+          <Icon name="lucide:quote" size={22} class="text-primary" />
+          <p class="text-sm leading-7 text-black/70">{item.quote}</p>
+          <div class="mt-auto flex flex-col gap-1">
+            <span class="text-sm font-black uppercase leading-tight tracking-[-.02em] text-slate-950">{item.name}</span>
+            <span class="text-xs uppercase tracking-[.12em] text-black/50">{item.role}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

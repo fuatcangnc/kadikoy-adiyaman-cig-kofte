@@ -3,6 +3,7 @@ import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
 import AboutIntro from '@/components/AboutIntro.astro'
 import MissionVision from '@/components/MissionVision.astro'
 import JourneyTimeline from '@/components/JourneyTimeline.astro'
+import TestimonialsSection from '@/components/TestimonialsSection.astro'
 import ValuesSection from '@/components/ValuesSection.astro'
 import TeamSection from '@/components/TeamSection.astro'
 import StatsSection from '@/components/StatsSection.astro'
@@ -18,4 +19,4 @@ const s = await settings()
 const icons = [Scale, FileCheck, Compass, ShieldCheck]
 ---
 
-<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><MissionVision locale={locale} /><JourneyTimeline locale={locale} /><ValuesSection locale={locale} /><TeamSection locale={locale} /><StatsSection locale={locale} /><AboutFaq locale={locale} /></main></Layout>
+<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><AboutIntro locale={locale} /><MissionVision locale={locale} /><JourneyTimeline locale={locale} /><TestimonialsSection locale={locale} /><ValuesSection locale={locale} /><TeamSection locale={locale} /><StatsSection locale={locale} /><AboutFaq locale={locale} /></main></Layout>
