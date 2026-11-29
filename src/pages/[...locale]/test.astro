@@ -3,7 +3,6 @@ import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
 import Layout from '@/layouts/Layout.astro'
 import { href, localePaths, locales, settings, siteText } from '@/lib/i18n'
 import ServiceCarousel from '@/components/ServiceCarousel.astro'
-import CtaBanner from '@/components/CtaBanner.astro'
 
 export const getStaticPaths = localePaths
 
@@ -13,4 +12,4 @@ const s = await settings()
 const icons = [Scale, FileCheck, Compass, ShieldCheck]
 ---
 
-<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><ServiceCarousel locale={locale} /><CtaBanner locale={locale} /></main></Layout>
+<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main><ServiceCarousel locale={locale} /></main></Layout>
