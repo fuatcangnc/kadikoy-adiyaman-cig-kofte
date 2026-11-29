@@ -1,5 +1,12 @@
 ---
 import { ChefHat, ClipboardList, HeartHandshake } from '@lucide/astro'
+import SssSection from './SssSection.astro'
+
+interface Props {
+  faq?: boolean
+}
+
+const { faq = false } = Astro.props
 
 const team = [
   {
@@ -22,6 +29,8 @@ const team = [
   },
 ]
 ---
+
+{faq && <SssSection />}
 
 <section class="bg-white py-20 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_700px]">
   <div class="shell">
