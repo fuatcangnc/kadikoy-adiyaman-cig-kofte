@@ -1,15 +1,7 @@
 ---
 import { Compass, FileCheck, Scale, ShieldCheck } from '@lucide/astro'
-import { ArrowRight } from '@lucide/astro'
-import InternalHero from '@/components/InternalHero.astro'
 import Layout from '@/layouts/Layout.astro'
-import StatsSection from '@/components/StatsSection.astro'
-import StorySection from '@/components/StorySection.astro'
-import JourneySection from '@/components/JourneySection.astro'
-import TestimonialsSection from '@/components/TestimonialsSection.astro'
-import TeamSection from '@/components/TeamSection.astro'
-import ValuesSection from '@/components/ValuesSection.astro'
-import { href, localePaths, locales, settings, siteText, whatsappHref } from '@/lib/i18n'
+import { href, localePaths, locales, settings, siteText } from '@/lib/i18n'
 
 export const getStaticPaths = localePaths
 
@@ -19,50 +11,4 @@ const s = await settings()
 const icons = [Scale, FileCheck, Compass, ShieldCheck]
 ---
 
-<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}>
-  <main>
-    <InternalHero locale={locale} eyebrow="Hikayemiz" title="Biz Kimiz" description={t.about.intro} breadcrumbTitle={t.nav.about}>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          class="inline-flex min-h-12 items-center justify-center gap-3 bg-primary hover:bg-[#b84d12] px-6 text-xs font-black uppercase tracking-wider !text-white transition-all duration-300 hover:scale-[1.02] shadow-md shadow-primary/20"
-          href={whatsappHref(s.whatsapp, t.whatsapp.message)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>{t.whatsapp.ask}</span>
-          <ArrowRight size={16} aria-hidden="true" class="rtl:rotate-180" />
-        </a>
-        <a
-          class="inline-flex min-h-12 items-center justify-center gap-3 border-2 border-neutral-950 bg-transparent px-6 text-xs font-black uppercase tracking-wider !text-neutral-950 transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-950 hover:!text-white"
-          href={href(locale, '/services/')}
-        >
-          <span>{t.nav.services}</span>
-          <ArrowRight size={16} aria-hidden="true" class="rtl:rotate-180" />
-        </a>
-      </div>
-    </InternalHero>
-    <StorySection
-      title="Kadıköy'de Bir Tezgâh"
-      paragraphs={[
-        "Kadıköy'ün ara sokaklarında tek bir tezgâhla başladık. İlk gün yalnızca çiğ köfte yoğurduk, yanına turşu ve yeşillik koyduk. Müşteri çoğaldıkça tezgâh büyüdü ama tarif hiç değişmedi.",
-        "Bugün aynı yerde, aynı sabırla yoğuruyoruz. İsotun acısını, bulgurun tane tane dökülüşünü, limonun kokusunu her seferinde yeniden ölçüyoruz; bizi ayakta tutan şey ilk günkü ölçü.",
-      ]}
-    >
-      <StatsSection
-        items={[
-          { value: '2014', label: 'Tezgâhın kurulduğu yıl' },
-          { value: '600+', label: 'Günlük porsiyon' },
-          { value: '25.000+', label: 'Mutlu müşteri' },
-          { value: '3', label: 'Şube' },
-        ]}
-      />
-    </StorySection>
-    <ValuesSection>
-      <TeamSection faq>
-        <JourneySection>
-          <TestimonialsSection />
-        </JourneySection>
-      </TeamSection>
-    </ValuesSection>
-  </main>
-</Layout>
+<Layout locale={locale} title={t.about.title} description={t.about.intro} translated={await locales()}><main></main></Layout>

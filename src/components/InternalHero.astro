@@ -17,7 +17,6 @@ const site = Astro.site ?? Astro.url.origin
     <p class="eyebrow">{eyebrow}</p>
     <h1>{title}</h1>
     <p class="internal-hero__description">{description}</p>
-    <slot />
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href={href(locale)}>{t.nav.home}</a>
       <ArrowRight size={13} aria-hidden="true" class="rtl:rotate-180" />
