@@ -1,0 +1,42 @@
+---
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbSeparator } from '@/ui/breadcrumb'
+import { href } from '@/lib/i18n'
+
+interface Props {
+  locale: string
+}
+
+const { locale } = Astro.props
+
+// ponytail: page-specific labels; shared i18n keys untouched. Move to i18n if reused.
+const copy = locale === 'en'
+  ? { home: 'Home', current: 'Who We Are' }
+  : { home: 'Ana Sayfa', current: 'Biz Kimiz' }
+
+const homePath = href(locale, '/')
+const currentPath = href(locale, '/biz-kimiz/')
+const abs = (path: string) => new URL(path, Astro.url.origin).href
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: copy.home, item: abs(homePath) },
+    { '@type': 'ListItem', position: 2, name: copy.current, item: abs(currentPath) },
+  ],
+}
+---
+
+<section class="bg-white pt-8">
+  <div class="shell">
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem><a class="hover:text-foreground transition-colors" href={homePath}>{copy.home}</a></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><span class="text-foreground font-normal" aria-current="page">{copy.current}</span></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  </div>
+</section>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
