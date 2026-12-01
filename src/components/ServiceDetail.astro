@@ -5,7 +5,6 @@ import { ArrowRight, BadgeCheck, CircleCheck, FileCheck, Phone, ShieldCheck } fr
 import ProjectForm from './ProjectForm.astro'
 import SiteImage from './SiteImage.astro'
 import { href, localized, phoneHref, settings, siteText, whatsappHref } from '@/lib/i18n'
-import { imageUrl, ldJson } from '@/lib/schema'
 
 interface Props { locale: string; service: CollectionEntry<'services'> & { slug: string } }
 const { locale, service } = Astro.props
@@ -17,17 +16,11 @@ const servicesUrl = href(locale, '/services/')
 const related = (await localized('services', locale)).filter((item) => item.slug !== service.slug).slice(0, 3)
 const wa = whatsappHref(s.whatsapp, `${t.whatsapp.message} (${service.data.title})`)
 const icons = [BadgeCheck, FileCheck, ShieldCheck]
-const provider = {
-  '@type': 'LocalBusiness',
-  name: s.brand,
-  url: new URL(href(locale), site).href,
-  telephone: s.phone,
-  address: { '@type': 'PostalAddress', streetAddress: s.address },
-}
 ---
 
 <main>
-  <script is:inline type="application/ld+json" set:html={ldJson({
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'BreadcrumbList',
@@ -37,14 +30,7 @@ const provider = {
           { '@type': 'ListItem', position: 3, name: service.data.title, item: new URL(Astro.url.pathname, site).href },
         ],
       },
-      {
-        '@type': 'Service',
-        name: service.data.title,
-        description: service.data.description,
-        url: new URL(Astro.url.pathname, site).href,
-        ...(service.data.image ? { image: imageUrl(service.data.image, site) } : {}),
-        provider,
-      },
+      { '@type': 'Service', name: service.data.title, description: service.data.description, provider: { '@type': 'LocalBusiness', name: s.brand, telephone: s.phone } },
     ],
   })} />
 
