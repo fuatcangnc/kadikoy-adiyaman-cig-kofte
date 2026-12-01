@@ -5,6 +5,7 @@ import BlogCard from './BlogCard.astro'
 import SiteImage from './SiteImage.astro'
 import { tag } from '@/components/i18n/languages'
 import { href, localized, settings, siteText, whatsappHref } from '@/lib/i18n'
+import { imageUrl } from '@/lib/schema'
 
 interface Props { locale: string; post: CollectionEntry<'posts'> & { slug: string } }
 const { locale, post } = Astro.props
@@ -31,7 +32,18 @@ const blogUrl = href(locale, '/blog/')
         { '@type': 'ListItem', position: 3, name: post.data.title, item: new URL(Astro.url.pathname, site).href },
       ],
     },
-    { '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.publishedAt.toISOString(), inLanguage: locale, publisher: { '@type': 'Organization', name: s.brand } },
+    {
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: post.data.publishedAt.toISOString(),
+      inLanguage: locale,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(Astro.url.pathname, site).href },
+      url: new URL(Astro.url.pathname, site).href,
+      image: imageUrl(post.data.image, site),
+      author: { '@type': 'Organization', name: s.brand, url: new URL(href(locale), site).href },
+      publisher: { '@type': 'Organization', name: s.brand, url: new URL(href(locale), site).href },
+    },
   ],
 })} />
 
